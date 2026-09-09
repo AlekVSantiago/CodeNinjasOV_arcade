@@ -23,7 +23,7 @@ public class Controller {
     }
 
     public Model initializeModel() throws Exception {
-        File file = new File("/Users/aleksantiago/Desktop/codeNinjas/CodeNinjasOV_arcade/src/games.csv");
+        File file = new File("/Users/aleksantiago/Desktop/codeNinjas/programmingProjects/CodeNinjasOV_arcade/src/games.csv");
         Scanner scanner = new Scanner(file);
         String currentLine = "";
         if (scanner.hasNextLine()) {

@@ -1,0 +1,50 @@
+/*
+ *
+ *Planning All of the elements
+
+ TOPBOX
+ 	TAB
+		Label
+
+MAINBOX
+	GAME
+		(in no particular order)
+		TitleLabel
+		AuthorLabel
+		ReleaseLabel
+		Picture
+
+ *
+ * */
+/*VBox*/
+top-box{
+	"fx-background-color: black;";
+}
+/*VBox*/
+tab-box{
+	"fx-background-color: black;"
+}
+/*VBox*/
+tab{
+	"fx-background-color: black;"
+}
+/*Text*/
+tab-label{
+	"fx-background-color: black "
+}
+/*GridPane*/
+main-box{
+	"fx-background-color: black "
+}
+/*VBox*/
+game-box{
+	"fx-background-color: black "
+}
+/*Text*/
+author-label{
+	"fx-background-color: black "
+}
+/*Text*/
+release-label{
+	"fx-background-color: black "
+}

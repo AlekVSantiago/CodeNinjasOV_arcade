@@ -23,6 +23,7 @@ public class Model {
     private Theme theme;
 
 
+
     /*---------------------
         Constructor
      -------------------------*/
@@ -41,6 +42,7 @@ public class Model {
         this.currGames = senseiGames;
         this.theme = theme;
     }
+
 
     /*---------------------
         Setters and Getters

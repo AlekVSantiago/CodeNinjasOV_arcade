@@ -23,7 +23,6 @@ public class HelloApplication extends Application {
 
     public void start(Stage stage) throws Exception {
 	//Initialize the Scene
-        scene.getStylesheets().add("StyleSheet.css");
 
 	// Initialize the controller instance
         Controller controller = new Controller();
@@ -37,18 +36,12 @@ public class HelloApplication extends Application {
         BorderPane root = new BorderPane();
 
         Scene scene = new Scene(root);
-        root.getStyleClass().add("root");
-        root.getStylesheets().add("my-node");
 	
 	//Initialize mainBox, topBox and buttonBox
         VBox topBox = new VBox();//box containing all tope elements
-        topBox.getStyleClass().add("top-box");
-        topBox.setSpacing(20);
 
         VBox mainBox = new VBox();//box that holds all of the games in the selection 
         mainBox.setSpacing(0);
-        mainBox.getStyleClass().add("main-box");
-        mainBox.setAlignment(Pos.TOP_LEFT);
 
         HBox buttonBox = new HBox(); //box containing all of the top category and control buttons (buttons over the game)
 	
@@ -56,7 +49,6 @@ public class HelloApplication extends Application {
 
 
         Label appTitle = new Label("Code Ninjas ARCADE");
-        appTitle.getStyleClass().add("app-title");
 
         //setting Panes and Boxes with each other
         topBox.getChildren().addAll(appTitle, buttonBox);
@@ -84,23 +76,16 @@ public class HelloApplication extends Application {
 
 	//Initializing and configuring all elements inside of the sort menu
 	VBox sortSelection = new VBox(10); //Box containing all sort buttons
-	sortSelection.getStyleClass().add("sort-box");
 	
 	//All sort buttons as a VBox
 	VBox beltSortBox = new VBox(); //Belt Sort
 	Label beltSortLabel = new Label("Belt");
-	beltSortBox.getStyleClass().add("sort-button");
-	beltSortLabel.getStyleClass().add("sort-label");
 
 	VBox authorSortBox = new VBox(); //Author Sort
 	Label authorSortLabel = new Label("Author");
-	authorSortBox.getStyleClass().add("sort-button");	
-	authorSortLabel.getStyleClass().add("sort-label");
 
 	VBox releaseSortBox = new VBox();//Release Sort
         Label releaseSortLabel = new Label("Release Date");
-	releaseSortBox.getStyleClass().add("sort-button");
-	releaseSortLabel.getStyleClass().add("sort-label");
 
 	sortSelection.getChildren().addAll(beltSortLabel, authorSortLabel, releaseSortLabel);
 	
@@ -109,6 +94,7 @@ public class HelloApplication extends Application {
         buttonBox.setSpacing(40);
         buttonBox.setAlignment(Pos.TOP_CENTER);
 
+        scene.getStylesheets().add("StyleSheet.css");
 	
         populateGrid(controller.getModel().getCurrGames(), column);
 
@@ -119,10 +105,6 @@ public class HelloApplication extends Application {
         mainBox.getChildren().add(gameScroll);
         mainBox.setPadding(new Insets(0));
         mainBox.setSpacing(0);
-
-	
-
-
         /*
             Here is where I am going to test some of the event handling
          */
@@ -132,34 +114,22 @@ public class HelloApplication extends Application {
             switch(event.getCode()){
                 case W:
                     if(currRow > 0){
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().remove("highlighted");
-                        currRow--;
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().add("highlighted");
                     }
                     break;
 
 
                 case A:
                     if(currCol > 0){
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().remove("highlighted");
-                        currCol--;
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().add("highlighted");
                     }
                     break;
                 case D:
                     if(currCol < 4) {
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().remove("highlighted");
-                        currCol++;
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().add("highlighted");
 
                     }
                     break;
                 case S:
                     if(currRow < 3){
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().remove("highlighted");
-                        currRow++;
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().add("highlighted");
-                    }
+		    }
                     break;
                 case Z:
                     try {
@@ -170,7 +140,7 @@ public class HelloApplication extends Application {
                         throw new RuntimeException(e);
                     }
             }
-        });
+        };
 
 
 
