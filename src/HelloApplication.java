@@ -14,11 +14,6 @@ import java.net.URISyntaxException;
 import java.util.ArrayList;
 
 public class HelloApplication extends Application {
-    ArrayList<ArrayList<VBox>> gameBoxArr = new ArrayList<ArrayList<VBox>>();
-    GridPane workingGrid;
-    int rowNumber; 
-    int currRow = 0;
-    int currCol = 0;
 
     public void start(Stage stage) throws Exception {
 
@@ -26,18 +21,22 @@ public class HelloApplication extends Application {
         Controller controller = new Controller();
 
         BorderPane root = new BorderPane();
+	GridPane displayGrid = new GridPane();
+        ScrollPane gameScroll = new ScrollPane(controller.model.getDisplayGrid());
+
+	displayGrid = populateGrid(controller.getModel.getQuest());
+
 
         VBox topBox = new VBox();
         HBox buttonBox = new HBox();
-	VBox questBox = new VBox();
-	VBox freeBox = new VBox();
-	VBox buildBox = new VBox();
-	VBox senseiBox = new VBox(); 
-        VBox GridBox = new VBox(); 
 	VBox sortSelection = new VBox(10); 
 	VBox beltSortBox = new VBox(); 
 	VBox authorSortBox = new VBox(); 
 	VBox releaseSortBox = new VBox();
+	VBox questBox = new VBox();
+	VBox freeBox = new VBox();
+	VBox buildBox = new VBox();
+	VBox senseiBox = new VBox(); 
 
         Label appTitle = new Label("Code Ninjas ARCADE");
 	Label questLabel = new Label("Quest");
@@ -48,33 +47,26 @@ public class HelloApplication extends Application {
 	Label releaseSortLabel = new Label("Release Date");
 	Label authorSortLabel = new Label("Author");
 
+	topBox.getChildren.addAll(apptitle, buttonBox);
         topBox.setSpacing(20);
-        topBox.getChildren().addAll(appTitle, buttonBox);
+	questBox.getChildren.add(questLabel);
+	sandBox.getChildren.add(sandBoxLabel);
+	buildBox.getChildren.add(buildBox);
+	senseiBox.getChildren.add(senseiLabel);
+	buttonBox.getChildren.addAll(questBox, freeBox, buildBox, senseiBox);
 
-        buttonBox.getChildren().addAll(questBox, freeBox, buildBox, senseiBox);
-        buttonBox.setSpacing(40);
-        buttonBox.setAlignment(Pos.TOP_CENTER);
+	appTitle.getStyleClass.add("title-label");
+	topBox.getStyleClass.add("top-container");
+	buttonBox.getStyleClass.add("button-container");
+	questBox.getStyleClass.add("type-button");
+	sandBox.getStyleClass.add("type-button");
+	buildBox.getStyleClass.add("type-button");
+	senseiBox.getStyleClass.add("type-button");
+	questLabel.getStyleClass.add("type-label");
+	senseiBox.getStyleClass.add("type-button");
 
-        gridBox.setSpacing(0);
-        gridBox.getStyleClass().add("main-box");
-        gridBox.getChildren().addAll(topBox);
-        gridBox.getChildren().add(gameScroll);
-        gridBox.setPadding(new Insets(0));
-        gridBox.setSpacing(0);
-        gridBox.setAlignment(Pos.TOP_LEFT);
-
-        ScrollPane gameScroll = new ScrollPane(controller.getDisplayGrid);
-
-        root.setCenter(mainBox);
-
+        root.setCenter(gameScroll);
         VBox.setMargin(topBox, new Insets(20, 15, 0, 15));
-
-	sortSelection.getChildren().addAll(beltSortLabel, authorSortLabel, releaseSortLabel);
-	
-        populateGrid(controller.getModel().getCurrGames(), column);
-
-        gameScroll.setFitToWidth(true);
-        gameScroll.setFitToHeight(true);
 
         stage.setTitle("Code Ninjas OV ARCADE");
         stage.setFullScreen(true);
@@ -186,20 +178,6 @@ public class HelloApplication extends Application {
 
     }
    
-    public ArrayList<VBox> populateArray(ArrayList<CreateGame> gameArr){
-        ArrayList<VBox> result = new ArrayList<>();
-        for(int i = 0; i < gameArr.size(); i++){
-            result.add(thumbnailBuilder(gameArr.get(i)));
-        }
-        return result;
-    }
-    public ArrayList<VBox> populateSelectionArray(ArrayList<CreateGame> gameArr){
-        ArrayList<VBox> result = new ArrayList<>();
-        for(int i = 0; i < gameArr.size(); i++){
-            result.add(thumbnailBuilder(gameArr.get(i)));
-        }
-        return result;
-    }
 }
 
         /*
