@@ -10,6 +10,7 @@ public class CreateGame extends Game {
     private Genre genre;
     private ArrayList<Tag> tags;
     private Type gameType;
+
     /*
      Constructor
     */
@@ -24,7 +25,6 @@ public class CreateGame extends Game {
                Type gameType) {
 
         super(name, author, url, releaseDate);
-
         this.twoPlayer = twoPlayer;
         this.beltColor = beltColor;
         this.genre = genre;

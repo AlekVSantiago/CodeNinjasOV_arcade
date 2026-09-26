@@ -12,167 +12,69 @@ import javafx.scene.shape.Rectangle;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
 
 public class HelloApplication extends Application {
     ArrayList<ArrayList<VBox>> gameBoxArr = new ArrayList<ArrayList<VBox>>();
     GridPane workingGrid;
-    int rowNumber; // Number of rows that the current gridPane has for reference
+    int rowNumber; 
     int currRow = 0;
     int currCol = 0;
 
     public void start(Stage stage) throws Exception {
-	//Initialize the Scene
-        scene.getStylesheets().add("StyleSheet.css");
 
 	// Initialize the controller instance
         Controller controller = new Controller();
-        int column = 4;//TODO this does not feel right to put this here. 
 
-        /* 1--------------------------
-            INITIALIZING ALL UI COMPONENTS
-            --------------------------
-         */
-	//Initialize Border Pane
         BorderPane root = new BorderPane();
 
-        Scene scene = new Scene(root);
-        root.getStyleClass().add("root");
-        root.getStylesheets().add("my-node");
-	
-	//Initialize mainBox, topBox and buttonBox
-        VBox topBox = new VBox();//box containing all tope elements
-        topBox.getStyleClass().add("top-box");
-        topBox.setSpacing(20);
-
-        VBox mainBox = new VBox();//box that holds all of the games in the selection 
-        mainBox.setSpacing(0);
-        mainBox.getStyleClass().add("main-box");
-        mainBox.setAlignment(Pos.TOP_LEFT);
-
-        HBox buttonBox = new HBox(); //box containing all of the top category and control buttons (buttons over the game)
-	
-        VBox.setMargin(topBox, new Insets(20, 15, 0, 15));//Setting up margins for the topbox
-
+        VBox topBox = new VBox();
+        HBox buttonBox = new HBox();
+	VBox questBox = new VBox();
+	VBox freeBox = new VBox();
+	VBox buildBox = new VBox();
+	VBox senseiBox = new VBox(); 
+        VBox GridBox = new VBox(); 
+	VBox sortSelection = new VBox(10); 
+	VBox beltSortBox = new VBox(); 
+	VBox authorSortBox = new VBox(); 
+	VBox releaseSortBox = new VBox();
 
         Label appTitle = new Label("Code Ninjas ARCADE");
-        appTitle.getStyleClass().add("app-title");
-
-        //setting Panes and Boxes with each other
-        topBox.getChildren().addAll(appTitle, buttonBox);
-        mainBox.getChildren().addAll(topBox);
-        root.setCenter(mainBox);
-
-	/*
-	 * Initializing all of the category buttons (Main buttons)
-	 */
-	VBox questBox = new VBox();//Quest Box
 	Label questLabel = new Label("Quest");
-
-
-	VBox freeBox = new VBox();//Free Box
-	Label freeLabel = new Label("FreeStyle");
-
-
-	VBox buildBox = new VBox();//Build Box
-	Label buildLabel = new Label("GBS");
-
-
-	VBox senseiBox = new VBox(); //Sensei box
+	Label sandBoxLabel = new Label("FreeStyle");
 	Label senseiLabel = new Label("Sensei");
-
-
-	//Initializing and configuring all elements inside of the sort menu
-	VBox sortSelection = new VBox(10); //Box containing all sort buttons
-	sortSelection.getStyleClass().add("sort-box");
-	
-	//All sort buttons as a VBox
-	VBox beltSortBox = new VBox(); //Belt Sort
+	Label buildLabel = new Label("GBS");
 	Label beltSortLabel = new Label("Belt");
-	beltSortBox.getStyleClass().add("sort-button");
-	beltSortLabel.getStyleClass().add("sort-label");
-
-	VBox authorSortBox = new VBox(); //Author Sort
+	Label releaseSortLabel = new Label("Release Date");
 	Label authorSortLabel = new Label("Author");
-	authorSortBox.getStyleClass().add("sort-button");	
-	authorSortLabel.getStyleClass().add("sort-label");
 
-	VBox releaseSortBox = new VBox();//Release Sort
-        Label releaseSortLabel = new Label("Release Date");
-	releaseSortBox.getStyleClass().add("sort-button");
-	releaseSortLabel.getStyleClass().add("sort-label");
+        topBox.setSpacing(20);
+        topBox.getChildren().addAll(appTitle, buttonBox);
 
-	sortSelection.getChildren().addAll(beltSortLabel, authorSortLabel, releaseSortLabel);
-	
-	// buttonBox setUp
         buttonBox.getChildren().addAll(questBox, freeBox, buildBox, senseiBox);
         buttonBox.setSpacing(40);
         buttonBox.setAlignment(Pos.TOP_CENTER);
 
+        gridBox.setSpacing(0);
+        gridBox.getStyleClass().add("main-box");
+        gridBox.getChildren().addAll(topBox);
+        gridBox.getChildren().add(gameScroll);
+        gridBox.setPadding(new Insets(0));
+        gridBox.setSpacing(0);
+        gridBox.setAlignment(Pos.TOP_LEFT);
+
+        ScrollPane gameScroll = new ScrollPane(controller.getDisplayGrid);
+
+        root.setCenter(mainBox);
+
+        VBox.setMargin(topBox, new Insets(20, 15, 0, 15));
+
+	sortSelection.getChildren().addAll(beltSortLabel, authorSortLabel, releaseSortLabel);
 	
         populateGrid(controller.getModel().getCurrGames(), column);
 
-        ScrollPane gameScroll = new ScrollPane(workingGrid);
         gameScroll.setFitToWidth(true);
         gameScroll.setFitToHeight(true);
-
-        mainBox.getChildren().add(gameScroll);
-        mainBox.setPadding(new Insets(0));
-        mainBox.setSpacing(0);
-
-	
-
-
-        /*
-            Here is where I am going to test some of the event handling
-         */
-        scene.setOnKeyPressed(event -> {
-            System.out.println(event.getCode());
-            System.out.println("(" + currRow + ", " + currCol + ")");
-            switch(event.getCode()){
-                case W:
-                    if(currRow > 0){
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().remove("highlighted");
-                        currRow--;
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().add("highlighted");
-                    }
-                    break;
-
-
-                case A:
-                    if(currCol > 0){
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().remove("highlighted");
-                        currCol--;
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().add("highlighted");
-                    }
-                    break;
-                case D:
-                    if(currCol < 4) {
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().remove("highlighted");
-                        currCol++;
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().add("highlighted");
-
-                    }
-                    break;
-                case S:
-                    if(currRow < 3){
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().remove("highlighted");
-                        currRow++;
-                        this.gameBoxArr.get(currRow).get(currCol).getStyleClass().add("highlighted");
-                    }
-                    break;
-                case Z:
-                    try {
-                        controller.selectGame(currRow, currCol, controller.getModel().getCurrGames());
-                    } catch (URISyntaxException e) {
-                        throw new RuntimeException(e);
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-            }
-        });
-
-
 
         stage.setTitle("Code Ninjas OV ARCADE");
         stage.setFullScreen(true);
@@ -215,6 +117,7 @@ public class HelloApplication extends Application {
             Initialize Styling
          */
         contentBox.getStyleClass().add("content-box");
+	/*TODO Look over this for the new StyleSheet*/
         switch (game.getBeltColor()){
             case WHITE -> contentBox.getStyleClass().add("white-belt");
             case YELLOW -> contentBox.getStyleClass().add("yellow-belt");
@@ -227,12 +130,7 @@ public class HelloApplication extends Application {
             case BLACK -> contentBox.getStyleClass().add("black-belt");
             default -> contentBox.getStyleClass().add("gbs");
         }
-        authorLabel.getStyleClass().add("labels");
-        nameLabel.getStyleClass().add("labels");
-        releaseLabel.getStyleClass().add("labels");
 
-        authorLabel.getStyleClass().add("author");
-        nameLabel.getStyleClass().add("name");
         nameLabel.setWrapText(true);
         nameLabel.setPadding(new Insets(0));
         releaseLabel.getStyleClass().add("release");
@@ -243,13 +141,25 @@ public class HelloApplication extends Application {
         return contentBox;
 
     }
+    /*
+     *
+     *
+     *END OF THE MAIN START METHOD
+     *
+     *
+     * */
 
 
     /*
-    This will populate the grid with game thumbnails
-     */
-    public void populateGrid(ArrayList<CreateGame> gameArr, int colNum){
-        this.workingGrid = new GridPane();
+     *
+     *
+     * APPLICATION METHODS
+     *
+     *
+     * */
+
+    //POPULATING THE GRID
+    public void populateGrid(ArrayList<CreateGame> gameArr, int colNum){ this.workingGrid = new GridPane();
         ArrayList<VBox> rowArray = new ArrayList<>();
         workingGrid.setAlignment(Pos.TOP_CENTER);
         workingGrid.setHgap(20);
@@ -275,6 +185,7 @@ public class HelloApplication extends Application {
         }
 
     }
+   
     public ArrayList<VBox> populateArray(ArrayList<CreateGame> gameArr){
         ArrayList<VBox> result = new ArrayList<>();
         for(int i = 0; i < gameArr.size(); i++){
