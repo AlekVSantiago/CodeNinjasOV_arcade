@@ -1,6 +1,6 @@
 public enum Type {
-    QUEST,
-    FREESTYLE,
+    ADVENTURE,
+    SANDBOX,
     GBS,
     SENSEI
 }

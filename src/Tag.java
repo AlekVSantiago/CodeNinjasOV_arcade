@@ -4,5 +4,9 @@ public enum Tag {
     IMPOSSIBLE,
     COOP,
     VS,
-    SERIES;
+    SERIES,
+    EDUCATION,
+    REMAKE,
+    CLASSIC,
+    SEQUEL
 }
