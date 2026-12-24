@@ -1,8 +1,11 @@
+import com.google.gson.Gson;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Model{
     private ArrayList<Game> library;
@@ -28,36 +31,9 @@ public class Model{
     }
 
     private ArrayList<Game> buildLibrary(String raw) {
-        ArrayList<Game> result = new ArrayList<>();
-        Game newGame;
-        String[] objStrArr = raw.split("},");
-        String title = "", author = "", imagePath = "", url = "";
-        Type type;
-        LocalDate releaseDate;
-        Belt belt;
-        boolean twoPlayer;
-        Genre genre;
-        ArrayList<Tag> tags;
-        for(String strObj : objStrArr){
-            String[] fieldStrArr = strObj.split(",");
-            for(String strField : fieldStrArr){
-                String[] fieldArr = strField.split(":");
-                switch (fieldArr[0].toLowerCase()){
-                    case "title" : title = fieldArr[1];
-                    case "type" : type = Controller.parseType(fieldArr[1]);
-                    case "author" : author = fieldArr[1];
-                    case "imagePath" : imagePath = fieldArr[1];
-                    case "url" : url = fieldArr[1];
-                    case "releasedate" : releaseDate = LocalDate.parse(fieldArr[1]);
-                    case "belt" : belt = Controller.parseBelt(fieldArr[1]);
-                    case "twoplayer" : twoPlayer = Controller.twoPlayerStringReader(fieldArr[1]);
-                    case "genre" : tags = Controller.tagStringReader(fieldArr[1]);
-                    default: System.err.println("you've met with a terrible fate");
-                }
-            }
-            newGame = new Game(title, author, imagePath, url, releaseDate, genre, twoPlayer, tags, belt, type);
-        }
-        return result;
+        Gson file = new Gson();
+        return new ArrayList<Game>();
+
     }
     private ArrayList<Game> filterByType(Type type) {
         ArrayList<Game> result = new ArrayList<Game>();
