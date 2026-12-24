@@ -2,7 +2,13 @@ import java.util.ArrayList;
 
 public class Controller {
     public static Type parseType(String str){
-
+        switch (str.toLowerCase()){
+            case "adventure" : return Type.ADVENTURE;
+            case "sandbox" : return Type.SANDBOX;
+            case "gbs" : return Type.GBS;
+            case "sensei" : return Type.SENSEI;
+            default : throw new IllegalArgumentException("Unknown type: " + str);
+        }
     }
     public static Belt parseBelt(String str){
         switch (str.toLowerCase()){
@@ -32,8 +38,4 @@ public class Controller {
         }
     }
 
-    public static ArrayList<Tag> createTags(String str){
-
-
-    }
 }
