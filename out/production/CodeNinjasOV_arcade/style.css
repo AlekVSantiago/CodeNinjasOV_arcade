@@ -1,0 +1,46 @@
+.card{
+ -fx-background-radius:  25, 25;
+}
+.card-WHITE{
+    -fx-background-color: white;
+}
+.card-YELLOW{
+    -fx-background-color: yellow;
+}
+.card-ORANGE{
+    -fx-background-color: orange;
+}
+.card-GREEN{
+    -fx-background-color: green;
+}
+.card-BLUE{
+    -fx-background-color: blue;
+}
+.card-PURPLE{
+    -fx-background-color: purple;
+}
+.card-BROWN{
+    -fx-background-color: brown;
+}
+.card-RED{
+    -fx-background-color: red;
+}
+.card-BLACK{
+    -fx-background-color: black;
+}
+.tab-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #888888;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 36;
+    -fx-background-radius: 30;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.tab-btn:hover           { -fx-text-fill: white; }
+.tab-btn:pressed         { -fx-background-color: #2f6fd0; }
+.tab-btn:selected        { -fx-background-color: #4a90e2; -fx-text-fill: white; }
+.tab-btn:selected:hover  { -fx-background-color: #5aa0f2; }
+.tab-btn:focused         { }

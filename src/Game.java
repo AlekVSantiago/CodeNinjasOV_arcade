@@ -1,63 +1,96 @@
-//
-// Source code recreated from a .class file by IntelliJ IDEA
-// (powered by Fernflower decompiler)
-//
-import java.util.ArrayList;
 import java.time.LocalDate;
-
+import java.util.ArrayList;
 
 public class Game {
-    private String name;
+    private String title;
+    private Type gameType;
     private String author;
+    private String imagePath;
     private String url;
     private LocalDate releaseDate;
+    private Belt beltColor;
+    private boolean twoPlayer;
+    private Genre genre;
+    private ArrayList<Tag> tags;
 
+    Game(String title, String author, String imagePath, String url, LocalDate releaseDate, Genre genre, boolean twoPlayer, ArrayList<Tag> tags, Belt beltColor, Type gameType) {
 
-    /*
-        Constructor`
-    */
-    Game(String name, String author, String url, LocalDate releaseDate) {
-        this.name = name;
+        this.gameType = gameType;
+        this.title = title;
         this.author = author;
+        this.imagePath = imagePath;
         this.url = url;
         this.releaseDate = releaseDate;
+        this.twoPlayer = twoPlayer;
+        this.beltColor = beltColor;
+        this.genre = genre;
+        this.tags = tags;
     }
 
-    /*
-    Getters and Setters
-     */
-    public String getName() {
-        return this.name;
+    public String getTitle(){
+        return this.title;
     }
-
-    public String getAuthor() {
+    public void setTitle(String n){
+        this.title = n;
+    }
+    public String getAuthor(){
         return this.author;
     }
-
-    public String getUrl() {
-        return this.url;
+    public void setAuthor(String auth){
+        this.author = auth;
+    }
+    public String getImagePath(){
+        return this.imagePath;
+    }
+    public void setImagePath(String image){
+        this.imagePath = image;
+    }
+    public LocalDate getReleaseDate(){
+        return this.releaseDate;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setReleaseDate(LocalDate release){
+        this.releaseDate = release;
     }
 
-    public void  setAuthor(String author){this.author = author;}
-
-    public void setUrl(String url) {
-        this.url = url;
+    public Belt getBeltColor() {
+        return beltColor;
     }
 
-    public void play() {
-        System.out.println("Now Playing " + this.name + "...");
-
+    public void setBeltColor(Belt beltColor) {
+        this.beltColor = beltColor;
     }
 
-    public LocalDate getReleaseDate() {
-        return releaseDate;
+    public boolean isTwoPlayer() {
+        return twoPlayer;
     }
 
-    public void setReleaseDate(LocalDate releaseDate) {
-        this.releaseDate = releaseDate;
+    public void setTwoPlayer(boolean twoPlayer) {
+        this.twoPlayer = twoPlayer;
     }
+
+    public Genre getGenre() {
+        return genre;
+    }
+
+    public void setGenre(Genre genre) {
+        this.genre = genre;
+    }
+
+    public ArrayList<Tag> getTags() {
+        return tags;
+    }
+
+    public void setTags(ArrayList<Tag> tags) {
+        this.tags = tags;
+    }
+
+    public Type getGameType() {
+        return gameType;
+    }
+
+    public void setGameType(Type gameType) {
+        this.gameType = gameType;
+    }
+
 }
