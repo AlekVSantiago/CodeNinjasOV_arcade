@@ -2,10 +2,10 @@
  -fx-background-radius:  25, 25;
 }
 .card-WHITE{
-    -fx-background-color: white;
+    -fx-background-color: black, white;
 }
 .card-YELLOW{
-    -fx-background-color: yellow;
+    -fx-background-color: black, yellow;
 }
 .card-ORANGE{
     -fx-background-color: black, orange;
@@ -14,19 +14,19 @@
     -fx-background-color: black, green;
 }
 .card-BLUE{
-    -fx-background-color: blue;
+    -fx-background-color: black, blue;
 }
 .card-PURPLE{
-    -fx-background-color: purple;
+    -fx-background-color: black, purple;
 }
 .card-BROWN{
-    -fx-background-color: brown;
+    -fx-background-color: black, brown;
 }
 .card-RED{
-    -fx-background-color: red;
+    -fx-background-color: black, red;
 }
 .card-BLACK{
-    -fx-background-color: black;
+    -fx-background-color: black grey;
 }
 .tab-btn {
     -fx-background-color: transparent;
@@ -44,3 +44,15 @@
 .tab-btn:selected        { -fx-background-color: #4a90e2; -fx-text-fill: white; }
 .tab-btn:selected:hover  { -fx-background-color: #5aa0f2; }
 .tab-btn:focused         { }
+.cursor{
+    -fx-effect: dropshadow(gaussian, #FF00FF, 20, 0.7, 0, 0);
+}
+
+/* Removes the default line around the games area */
+.scroll-pane{
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.scroll-pane > .viewport{
+    -fx-background-color: transparent;
+}

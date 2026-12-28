@@ -14,6 +14,7 @@ public class Model{
     private ArrayList<Game> gbs;
     private ArrayList<Game> sensei;
     private int iterator;
+    private int tabCursor;
 
     private Zone zone;
     private Theme theme;
@@ -25,6 +26,7 @@ public class Model{
         this.gbs = filterByType(Type.GBS);
         this.sensei = filterByType(Type.SENSEI);
         this.iterator = 0;
+        this.zone = Zone.TABS;
     }
 
     private ArrayList<Game> buildLibrary() {
@@ -110,6 +112,22 @@ public class Model{
         this.iterator = iterator;
     }
 
+    public int getTabCursor() {
+        return tabCursor;
+    }
+
+    public void setTabCursor(int tabCursor) {
+        this.tabCursor = tabCursor;
+    }
+
+    public Zone getZone() {
+        return zone;
+    }
+
+    public void setZone(Zone zone) {
+        this.zone = zone;
+    }
+
     public void setTab(int i){
         this.displayed = switch(i){
             case 0 -> adventure;
@@ -119,6 +137,7 @@ public class Model{
             default -> adventure;
         };
         this.iterator = 0;
+        this.tabCursor = i;
     }
 
     public void quickDate(int low, int high, ArrayList<Game> arr){
