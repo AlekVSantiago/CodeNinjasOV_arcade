@@ -1,5 +1,6 @@
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.BorderPane;
@@ -11,6 +12,7 @@ import java.util.List;
 
 public class MainController {
     @FXML private BorderPane root;
+    @FXML private ScrollPane scroll;
     @FXML private GridPane grid;
     @FXML private ToggleButton adventure, sandbox, gbs, sensei;
 

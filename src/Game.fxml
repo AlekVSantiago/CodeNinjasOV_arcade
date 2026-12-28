@@ -6,11 +6,11 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox fx:id="cardRoot" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="250.0" style="-fx-background-color: black, #d96d32; -fx-background-insets: 0, 8; -fx-background-radius: 25, 25;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:id="cardRoot" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="250.0" prefWidth="200.0" style="-fx-background-insets: 0,7; -fx-background-radius: 25, 25;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CardController">
    <children>
       <Label fx:id="title" alignment="CENTER" graphicTextGap="3.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="238.0" text="Monkey In the Sky 2" textAlignment="CENTER">
          <font>
-            <Font name="MumboSSK Bold" size="25.0" />
+            <Font name="MumboSSK Bold" size="19.0" />
          </font>
          <VBox.margin>
             <Insets top="20.0" />
@@ -23,7 +23,7 @@
          <padding>
             <Insets bottom="20.0" />
          </padding></Label>
-      <ImageView fx:id="thumbnail" fitHeight="160.0" fitWidth="226.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="thumbnail" fitHeight="100.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../../correlation_histogram.png" />
          </image></ImageView>

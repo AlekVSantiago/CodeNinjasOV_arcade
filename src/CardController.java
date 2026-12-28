@@ -14,7 +14,7 @@ public class CardController {
     public void setData(Game g){
         title.setText(g.getTitle());
         author.setText(g.getAuthor());
-        release.setText(g.getReleaseDate().toString());
+        //release.setText(g.getReleaseDate().toString());
 
         String path = g.getImagePath();
         if (path != null && getClass().getResource(path) != null) {
@@ -22,7 +22,7 @@ public class CardController {
         } else {
             thumbnail.getImage();
         }
-        cardRoot.getStyleClass().add("card");
+        //cardRoot.getStyleClass().add("card");
         cardRoot.getStyleClass().add("card-" + g.getBeltColor());
     }
 }

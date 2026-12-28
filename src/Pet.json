@@ -1,0 +1,12 @@
+[
+  {
+    "name": "George",
+    "age" : 5,
+    "friendly" : true
+  },
+  {
+    "name": "Blitzle",
+    "age" : 7,
+    "friendly" : false
+  }
+]

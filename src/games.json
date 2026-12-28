@@ -1,24 +1,24 @@
 [
   {
         "title": "Monkey In the Sky 2",
-        "gameType" : "sensei",
+        "gameType" : "SENSEI",
         "author" : "Sensei Alek",
         "imagePath" : "",
         "url" : "",
         "LocalDate": "12-26-2026",
-        "Belt" : "Orange",
+        "beltColor" : "ORANGE",
         "twoPlayer": false,
         "Genre" : "action",
         "Tags" : ["SERIES", "SEQUEL", "EDUCATION"]
   },
   {
         "title" : "Frog in a Bog",
-        "gameType" : "sensei",
+        "gameType" : "SENSEI",
         "author" : "Sensei Regina",
         "imagePath" : "",
         "url" : "https://arcade.makecode.com/S82751-97008-53493-35710",
         "LocalDate" : "12-31-2026",
-        "Belt" : "Green",
+        "beltColor" : "GREEN",
         "twoPlayer" : false,
         "Genre" : "arcade",
         "Tags" : ["FUNNY", "EDUCATION"]

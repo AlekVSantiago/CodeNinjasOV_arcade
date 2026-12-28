@@ -1,7 +1,6 @@
 import com.google.gson.Gson;
 
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 import java.nio.file.Files;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -20,9 +19,7 @@ public class Model{
     private Theme theme;
 
     Model() throws IOException {
-        File file = new File("games.json");
-        String raw = Files.readString(file.toPath());
-        this.library = buildLibrary(raw);
+        this.library = buildLibrary();
         this.adventure = filterByType(Type.ADVENTURE);
         this.sandbox = filterByType(Type.SANDBOX);
         this.gbs = filterByType(Type.GBS);
@@ -30,10 +27,20 @@ public class Model{
         this.iterator = 0;
     }
 
-    private ArrayList<Game> buildLibrary(String raw) {
+    private ArrayList<Game> buildLibrary() {
+        ArrayList<Game> lib = new ArrayList<>();
         Gson file = new Gson();
-        return new ArrayList<Game>();
-
+        try{
+            Reader reader = new FileReader("src/games.json");
+            Game games[] = file.fromJson(reader, Game[].class);
+            for(int i = 0; i < games.length; i++){
+                lib.add(games[i]);
+            }
+        }catch (FileNotFoundException e){
+            System.err.println("JSON FILE FOR STORING GAMES NOT FOUND!!");
+            System.exit(1);
+        }
+        return lib;
     }
     private ArrayList<Game> filterByType(Type type) {
         ArrayList<Game> result = new ArrayList<Game>();

@@ -8,10 +8,10 @@
     -fx-background-color: yellow;
 }
 .card-ORANGE{
-    -fx-background-color: orange;
+    -fx-background-color: black, orange;
 }
 .card-GREEN{
-    -fx-background-color: green;
+    -fx-background-color: black, green;
 }
 .card-BLUE{
     -fx-background-color: blue;
