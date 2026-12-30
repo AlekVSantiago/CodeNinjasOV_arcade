@@ -13,8 +13,8 @@ public class Model{
     private ArrayList<Game> sandbox;
     private ArrayList<Game> gbs;
     private ArrayList<Game> sensei;
-    private int iterator;
-    private int tabCursor;
+    private int cursorIterator;
+    private int tabIterator;
 
     private Zone zone;
     private Theme theme;
@@ -25,7 +25,7 @@ public class Model{
         this.sandbox = filterByType(Type.SANDBOX);
         this.gbs = filterByType(Type.GBS);
         this.sensei = filterByType(Type.SENSEI);
-        this.iterator = 0;
+        this.cursorIterator = 0;
         this.zone = Zone.TABS;
     }
 
@@ -104,20 +104,20 @@ public class Model{
         this.sensei = sensei;
     }
 
-    public int getIterator() {
-        return iterator;
+    public int getCursorIterator() {
+        return cursorIterator;
     }
 
-    public void setIterator(int iterator) {
-        this.iterator = iterator;
+    public void setCursorIterator(int cursorIterator) {
+        this.cursorIterator = cursorIterator;
     }
 
-    public int getTabCursor() {
-        return tabCursor;
+    public int getTabIterator() {
+        return tabIterator;
     }
 
-    public void setTabCursor(int tabCursor) {
-        this.tabCursor = tabCursor;
+    public void setTabIterator(int tabIterator) {
+        this.tabIterator = tabIterator;
     }
 
     public Zone getZone() {
@@ -136,65 +136,9 @@ public class Model{
             case 3 -> sensei;
             default -> adventure;
         };
-        this.iterator = 0;
-        this.tabCursor = i;
+        this.cursorIterator = 0;
+        this.tabIterator = i;
     }
 
-    public void quickDate(int low, int high, ArrayList<Game> arr){
-        if(low < high){
-            int pivotLocation = partition(low, high, arr);
-            quickDate(low, pivotLocation + 1, arr);
-            quickDate(pivotLocation - 1, high, arr);
-        }
-    }
-    public int partition(int low, int high, ArrayList<Game> arr){
-        int middleIndex = (high + low) /  2;
-        Game pivot = arr.get(middleIndex);
-        LocalDate pivotDate = pivot.getReleaseDate();
-        Game hold = pivot;
-
-
-        int left = low + 1;
-        int right = high;
-
-        arr.set(middleIndex, arr.get(low));
-        arr.set(low, pivot);
-
-        while(left < right){
-            LocalDate leftDate = arr.get(left).getReleaseDate();
-            LocalDate rightDate = arr.get(right).getReleaseDate();
-            if(leftDate.isAfter(pivotDate) || leftDate.isEqual(pivotDate)){
-                left++;
-            }
-            if(rightDate.isBefore(pivotDate) || rightDate.isEqual(pivotDate)){
-                right--;
-            }
-            if(leftDate.isBefore(pivotDate) && rightDate.isAfter(pivotDate)){
-                hold = arr.get(left);
-                arr.set(left, arr.get(right));
-                arr.set(right, hold);
-                left++;
-                right--;
-            }
-        }
-        hold = arr.get(right);
-        arr.set(right, pivot);
-        arr.set(low, hold);
-        return right;
-
-    }
-    public void InsertionSortBelt(ArrayList<Game> arr){
-        int i = 0;
-        Game hold;
-        for(i = 1; i < arr.size(); i++){
-            int j = i;
-            while(arr.get(j).getBeltColor().getBeltNum() > arr.get(j - 1).getBeltColor().getBeltNum() && j >= 1){
-                hold = arr.get(j);
-                arr.set(j, arr.get(j - 1));
-                arr.set(j - 1, hold);
-            }
-
-        }
-    }
 
 }

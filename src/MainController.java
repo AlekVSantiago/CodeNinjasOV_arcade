@@ -18,11 +18,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainController {
+    //Initializing variables for all JavaFX Elements from main.fxml
     @FXML private BorderPane root;
     @FXML private ScrollPane scroll;
     @FXML private GridPane grid;
     @FXML private ToggleButton adventure, sandbox, gbs, sensei;
 
+    //Program Model Instance
     private Model model;
     {
         try {
@@ -32,11 +34,18 @@ public class MainController {
         }
     }
 
+    /*
+        Initialize Tabs in a toggleGroup
+     */
     private final ToggleGroup tabs = new ToggleGroup();
     private List<ToggleButton> toggleButtonList;
-    private static final int COL = 5;
-    private static final int SCROLL_MS = 200;   // bigger is slower
+
+    private static final int COL = 5; //This variable controls the amount of columns shown on the grid
+
+    private static final int SCROLL_MS = 200;
     private Timeline scrollAnim;
+
+    private Process browser;
 
     @FXML
     void initialize(){
@@ -53,7 +62,6 @@ public class MainController {
         });
         adventure.setSelected(true);
 
-        // Sees every key before the buttons and ScrollPane do
         root.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
             switch (e.getCode()) {
                 case LEFT  -> moveLeft();
@@ -61,7 +69,13 @@ public class MainController {
                 case UP    -> moveUp();
                 case DOWN  -> moveDown();
                 case Z     -> select();
-                default    -> { return; }
+                case B     -> {
+                    //Controller.quickDate(0, this.model.getDisplayed().size(), this.model.getDisplayed());
+                    Controller.insertionSortBelt(this.model.getDisplayed());
+                    rebuildGrid();
+                }
+                default    -> { return;
+                }
             }
             e.consume();
             drawCursor();
@@ -71,7 +85,7 @@ public class MainController {
     @FXML
     void rebuildGrid(){
         grid.getChildren().clear();
-        ArrayList<Game> cards = model.getDisplayed();
+        ArrayList<Game> cards = this.model.getDisplayed();
         for(int i = 0; i < cards.size(); i++){
             try{
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("Game.fxml"));
@@ -87,73 +101,116 @@ public class MainController {
 
     private void moveLeft(){
         if(model.getZone() == Zone.GRID){
-            int i = model.getIterator();
+            int i = model.getCursorIterator();
             boolean edgeLeft = (i % COL) == 0;
             if(!edgeLeft){
-                model.setIterator(i - 1);
+                model.setCursorIterator(i - 1);
             }
         }
         else{
-            int tab = model.getTabCursor();
+            int tab = model.getTabIterator();
             if(tab > 0){
-                model.setTabCursor(tab - 1);
+                model.setTabIterator(tab - 1);
             }
         }
     }
 
     private void moveRight(){
         if(model.getZone() == Zone.GRID){
-            int i = model.getIterator();
+            int i = model.getCursorIterator();
             boolean edgeRight = (i % COL) == COL - 1;
             boolean gameAfter = i + 1 < model.getDisplayed().size();
             if(!edgeRight && gameAfter){
-                model.setIterator(i + 1);
+                model.setCursorIterator(i + 1);
             }
         }
         else{
-            int tab = model.getTabCursor();
+            int tab = model.getTabIterator();
             if(tab + 1 < toggleButtonList.size()){
-                model.setTabCursor(tab + 1);
+                model.setTabIterator(tab + 1);
             }
         }
     }
-
     private void moveUp(){
         if(model.getZone() == Zone.GRID){
-            int i = model.getIterator();
+            int i = model.getCursorIterator();
             boolean firstRow = i < COL;
             if(firstRow){
-                // Start on the tab that is open
                 model.setZone(Zone.TABS);
-                model.setTabCursor(toggleButtonList.indexOf(tabs.getSelectedToggle()));
-                model.setIterator(0);
+                model.setTabIterator(toggleButtonList.indexOf(tabs.getSelectedToggle()));
+                model.setCursorIterator(0);
             }
             else{
-                model.setIterator(i - COL);
+                model.setCursorIterator(i - COL);
             }
         }
     }
 
     private void moveDown(){
         if(model.getZone() == Zone.GRID){
-            int i = model.getIterator();
+            int i = model.getCursorIterator();
             boolean gameBelow = i + COL < model.getDisplayed().size();
             if(gameBelow){
-                model.setIterator(i + COL);
+                model.setCursorIterator(i + COL);
             }
         }
         else if(!model.getDisplayed().isEmpty()){
             model.setZone(Zone.GRID);
-            model.setIterator(0);
+            model.setCursorIterator(0);
         }
     }
 
     private void select(){
-        if(model.getZone() == Zone.TABS){
-            // The listener in initialize() switches the games
-            toggleButtonList.get(model.getTabCursor()).setSelected(true);
+        try{
+            if(model.getZone() == Zone.TABS){
+                // The listener in initialize() switches the games
+                toggleButtonList.get(model.getTabIterator()).setSelected(true);
+            }
+            else if(this.model.getZone() == Zone.GRID){
+                launchGame();
+            }
+        }catch(IllegalArgumentException e){
+            System.err.println("The Zone enum is NULL??????");
+            System.exit(1);
         }
-        // GRID: launching the game goes here later
+    }
+
+    private void launchGame(){
+        ArrayList<Game> games = this.model.getDisplayed();
+        int i = this.model.getCursorIterator();
+        String title = games.get(i).getTitle();
+        String url = games.get(i).getUrl();
+
+        System.out.println("Now Playing " + title + "...");
+
+        boolean noLink = url == null || url.isEmpty();
+        boolean alreadyOpen = browser != null && browser.isAlive();
+        if(noLink || alreadyOpen){
+            return;
+        }
+
+        String program;
+        if(System.getProperty("os.name").contains("Mac")){
+            program = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+        }
+        else{
+            program = "chromium";
+        }
+        try{
+            ProcessBuilder builder = new ProcessBuilder(
+                program,
+                "--kiosk",
+                "--incognito",
+                "--no-first-run",
+                "--password-store=basic",
+                "--user-data-dir=/tmp/arcade-browser",
+                url
+            );
+            builder.inheritIO();
+            browser = builder.start();
+        }catch(IOException e){
+            System.err.println("Could not open the game: " + e.getMessage());
+        }
     }
 
     private void drawCursor(){
@@ -165,37 +222,32 @@ public class MainController {
         }
 
         if(model.getZone() == Zone.TABS){
-            toggleButtonList.get(model.getTabCursor()).getStyleClass().add("cursor");
+            toggleButtonList.get(model.getTabIterator()).getStyleClass().add("cursor");
         }
         else{
-            grid.getChildren().get(model.getIterator()).getStyleClass().add("cursor");
+            grid.getChildren().get(model.getCursorIterator()).getStyleClass().add("cursor");
         }
         scrollToCursor();
     }
 
-    // Keeps the highlighted game's row in the middle of the screen when it can
     private void scrollToCursor(){
-        // Stop the last glide so two never fight over the scroll position
         if(scrollAnim != null){
             scrollAnim.stop();
         }
-
         double visibleHeight = scroll.getViewportBounds().getHeight();
-        double extraHeight = grid.getHeight() - visibleHeight;   // how much doesn't fit on screen
+        double extraHeight = grid.getHeight() - visibleHeight;
 
         if(model.getZone() == Zone.TABS || extraHeight <= 0){
             scroll.setVvalue(0);
             return;
         }
 
-        Node card = grid.getChildren().get(model.getIterator());
+        Node card = grid.getChildren().get(model.getCursorIterator());
         double cardMiddle = card.getBoundsInParent().getCenterY();
         double target = (cardMiddle - visibleHeight / 2) / extraHeight;
 
-        // vvalue goes from 0 (top) to 1 (bottom)
         target = Math.max(0, Math.min(1, target));
 
-        // Glides from wherever the scroll is now to the target
         scrollAnim = new Timeline(
             new KeyFrame(Duration.millis(SCROLL_MS),
                 new KeyValue(scroll.vvalueProperty(), target, Interpolator.EASE_OUT))

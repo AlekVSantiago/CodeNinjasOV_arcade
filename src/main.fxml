@@ -5,51 +5,57 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane fx:id="root" style="-fx-background-color: dodgerblue;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainController">
+<BorderPane fx:id="root" style="-fx-background-color: #022B77;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainController">
    <top>
       <HBox alignment="BOTTOM_LEFT" prefHeight="51.0" prefWidth="580.0" BorderPane.alignment="BOTTOM_LEFT">
          <children>
-            <Label text="Code Ninjas Oro Valley">
+            <Label text="Code Ninjas Oro Valley" textFill="WHITE">
                <font>
-                  <Font name="Trade Gothic LT Bold" size="34.0" />
+                  <Font name="Karmatic Arcade" size="51.0" />
                </font>
             </Label>
          </children>
          <BorderPane.margin>
             <Insets bottom="5.0" left="30.0" />
          </BorderPane.margin>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+         <padding>
+            <Insets bottom="20.0" />
+         </padding>
       </HBox>
    </top>
    <center>
-      <VBox spacing="15.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="2662.0" prefWidth="1818.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
-            <HBox alignment="TOP_CENTER" prefHeight="52.0" prefWidth="600.0" spacing="55.0">
+            <HBox alignment="TOP_CENTER" prefHeight="52.0" prefWidth="600.0" spacing="100.0">
                <children>
-                  <ToggleButton fx:id="adventure" mnemonicParsing="false" style="-fx-background-color: black, lemonchiffon; -fx-background-radius: 40; -fx-border-radius: 40; -fx-border-width: 4; -fx-border-color: black;" text="Adventure" textFill="#060706">
+                  <ToggleButton fx:id="adventure" mnemonicParsing="false" styleClass="tab-btn" text="Adventure">
                      <font>
-                        <Font name="Inter Semi Bold" size="30.0" />
+                        <Font name="ArcadeClassic" size="33.0" />
                      </font>
                   </ToggleButton>
-                  <ToggleButton fx:id="sandbox" layoutX="223.0" layoutY="27.0" mnemonicParsing="false" style="-fx-background-color: black, lemonchiffon; -fx-background-radius: 40; -fx-border-radius: 40; -fx-border-width: 4; -fx-border-color: black;" text="SandBox" textFill="#060706">
+                  <ToggleButton fx:id="sandbox" layoutX="223.0" layoutY="27.0" mnemonicParsing="false" styleClass="tab-btn" text="SandBox">
                      <font>
-                        <Font name="Inter Semi Bold" size="30.0" />
+                        <Font name="ArcadeClassic" size="33.0" />
                      </font>
                   </ToggleButton>
-                  <ToggleButton fx:id="gbs" layoutX="110.0" layoutY="27.0" mnemonicParsing="false" style="-fx-background-color: black, lemonchiffon; -fx-background-radius: 40; -fx-border-radius: 40; -fx-border-width: 4; -fx-border-color: black;" text="GBS" textFill="#060706">
+                  <ToggleButton fx:id="gbs" layoutX="110.0" layoutY="27.0" mnemonicParsing="false" styleClass="tab-btn" text="GBS">
                      <font>
-                        <Font name="Inter Semi Bold" size="30.0" />
+                        <Font name="ArcadeClassic" size="33.0" />
                      </font>
                   </ToggleButton>
-                  <ToggleButton fx:id="sensei" layoutX="227.0" layoutY="27.0" mnemonicParsing="false" style="-fx-background-color: black, lemonchiffon; -fx-background-radius: 40; -fx-border-radius: 40; -fx-border-width: 4; -fx-border-color: black;" text="Sensei" textFill="#060706">
+                  <ToggleButton fx:id="sensei" layoutX="227.0" layoutY="27.0" mnemonicParsing="false" styleClass="tab-btn" text="Sensei">
                      <font>
-                        <Font name="Inter Semi Bold" size="30.0" />
+                        <Font name="ArcadeClassic" size="33.0" />
                      </font>
                   </ToggleButton>
                </children>
             </HBox>
             <ScrollPane fx:id="scroll" fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="NEVER" VBox.vgrow="ALWAYS">
                <content>
-                  <GridPane fx:id="grid" alignment="TOP_CENTER" hgap="25.0" style="-fx-background-color: dodgerblue; -fx-border-color: dodgerblue;" vgap="25.0">
+                  <GridPane fx:id="grid" alignment="TOP_CENTER" hgap="60.0" vgap="25.0">
                     <padding>
                       <Insets bottom="20.0" top="20.0" />
                     </padding>

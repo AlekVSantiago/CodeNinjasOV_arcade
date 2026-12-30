@@ -6,9 +6,9 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox fx:id="cardRoot" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="250.0" prefWidth="200.0" style="-fx-background-insets: 0, 9; -fx-background-radius: 35, 30;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CardController">
+<VBox fx:id="cardRoot" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="220.0" prefWidth="200.0" style="-fx-background-insets: 0, 9;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CardController">
    <children>
-      <Label fx:id="title" alignment="CENTER" graphicTextGap="3.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="238.0" text="Monkey In the Sky 2" textAlignment="CENTER">
+      <Label fx:id="title" alignment="CENTER" graphicTextGap="3.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="28.0" prefWidth="238.0" text="Monkey In the Sky 2" textAlignment="CENTER">
          <font>
             <Font name="MumboSSK Bold" size="19.0" />
          </font>
@@ -16,9 +16,9 @@
             <Insets top="20.0" />
          </VBox.margin>
       </Label>
-       <Label fx:id="author" prefHeight="38.0" prefWidth="81.0" text="Sensei Alek">
+       <Label fx:id="author" alignment="CENTER" prefHeight="81.0" prefWidth="200.0" text="Sensei Alek" textAlignment="CENTER">
          <font>
-            <Font name="Skia" size="16.0" />
+            <Font name="MumboSSK Regular" size="15.0" />
          </font>
          <padding>
             <Insets bottom="20.0" />

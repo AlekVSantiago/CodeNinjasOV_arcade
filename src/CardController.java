@@ -22,7 +22,7 @@ public class CardController {
         } else {
             thumbnail.getImage();
         }
-        //cardRoot.getStyleClass().add("card");
+        cardRoot.getStyleClass().add("card");
         cardRoot.getStyleClass().add("card-" + g.getBeltColor());
     }
 }

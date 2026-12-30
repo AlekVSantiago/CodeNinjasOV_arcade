@@ -1,54 +1,51 @@
 .card{
- -fx-background-radius:  25, 25;
+ -fx-background-radius:  40, 30;
+ -fx-border-width: 10;
 }
 .card-WHITE{
     -fx-background-color: black, white;
 }
 .card-YELLOW{
-    -fx-background-color: black, yellow;
+    -fx-background-color: black, #eabb5c;
 }
 .card-ORANGE{
-    -fx-background-color: black, orange;
+    -fx-background-color: black, #d96d32;
 }
 .card-GREEN{
-    -fx-background-color: black, green;
+    -fx-background-color: black, #a7c839;
 }
 .card-BLUE{
-    -fx-background-color: black, blue;
+    -fx-background-color: black, #4673b9;
 }
 .card-PURPLE{
-    -fx-background-color: black, purple;
+    -fx-background-color: black, #893f98;
 }
 .card-BROWN{
-    -fx-background-color: black, brown;
+    -fx-background-color: black, #553426;
 }
 .card-RED{
-    -fx-background-color: black, red;
+    -fx-background-color: black, #ef3e40;
 }
 .card-BLACK{
     -fx-background-color: black grey;
 }
 .tab-btn {
-    -fx-background-color: transparent;
-    -fx-text-fill: #888888;
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-    -fx-padding: 12 36;
-    -fx-background-radius: 30;
-    -fx-cursor: hand;
-    -fx-focus-color: transparent;
-    -fx-faint-focus-color: transparent;
+    -fx-background-color: black, #236dfe;
+    -fx-background-radius: 40;
+    -fx-border-color: black;
+    -fx-border-width: 6;
+    -fx-border-radius: 35;
+    -fx-text-fill: black;
 }
-.tab-btn:hover           { -fx-text-fill: white; }
-.tab-btn:pressed         { -fx-background-color: #2f6fd0; }
-.tab-btn:selected        { -fx-background-color: #4a90e2; -fx-text-fill: white; }
-.tab-btn:selected:hover  { -fx-background-color: #5aa0f2; }
-.tab-btn:focused         { }
+.tab-btn:selected {
+    -fx-background-color: #9d1c2c, #a5ffff;
+    -fx-border-color: black;
+    -fx-text-fill: black;
+}
 .cursor{
-    -fx-effect: dropshadow(gaussian, #FF00FF, 20, 0.7, 0, 0);
+    -fx-effect: dropshadow(gaussian, gold, 50, 0.7, 0, 0);
 }
 
-/* Removes the default line around the games area */
 .scroll-pane{
     -fx-background-color: transparent;
     -fx-padding: 0;
