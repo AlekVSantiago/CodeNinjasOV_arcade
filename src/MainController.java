@@ -70,8 +70,7 @@ public class MainController {
                 case DOWN  -> moveDown();
                 case Z     -> select();
                 case B     -> {
-                    //Controller.quickDate(0, this.model.getDisplayed().size(), this.model.getDisplayed());
-                    Controller.insertionSortBelt(this.model.getDisplayed());
+                    //Sort Games
                     rebuildGrid();
                 }
                 default    -> { return;
