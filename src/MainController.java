@@ -14,6 +14,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,6 +48,8 @@ public class MainController {
 
     private Process browser;
 
+    private int sortMode = 0;   // 0 = not sorted, 1 = date, 2 = belt ascending, 3 = belt descending
+
     @FXML
     void initialize(){
         toggleButtonList = List.of(adventure, sandbox, gbs, sensei);
@@ -54,8 +57,13 @@ public class MainController {
             tog.setToggleGroup(tabs);
         }
         tabs.selectedToggleProperty().addListener((obs, old, now) -> {
-            if (now == null) { old.setSelected(true); return; }
+            if (now == null) {
+                old.setSelected(true);
+                return;
+            }
             model.setTab(toggleButtonList.indexOf(now));
+            this.model.setDisplayed(mergeSort(0, this.model.getDisplayed().size() - 1, this.model.getDisplayed()));
+            sortMode = 1;
             rebuildGrid();
             model.setZone(Zone.TABS);
             drawCursor();
@@ -69,10 +77,7 @@ public class MainController {
                 case UP    -> moveUp();
                 case DOWN  -> moveDown();
                 case Z     -> select();
-                case B     -> {
-                    //Sort Games
-                    rebuildGrid();
-                }
+                case B     -> nextSort();
                 default    -> { return;
                 }
             }
@@ -211,6 +216,113 @@ public class MainController {
             System.err.println("Could not open the game: " + e.getMessage());
         }
     }
+
+    // Each press of B moves to the next sort: date, belt ascending, belt descending, then date again
+    private void nextSort(){
+        if(tabs.getSelectedToggle() == gbs){
+            return;
+        }
+
+        sortMode++;
+        if(sortMode > 3){
+            sortMode = 1;
+        }
+
+        ArrayList<Game> games = model.getDisplayed();
+        switch (sortMode) {
+            case 1 -> model.setDisplayed(mergeSort(0, games.size() - 1, games));
+            case 2 -> sortbyBelt(true);
+            case 3 -> sortbyBelt(false);
+        }
+        model.setCursorIterator(0);
+        rebuildGrid();
+    }
+
+    private ArrayList<Game> sortbyBelt(boolean ascending){
+        ArrayList<Game>[] arr;
+        arr = new ArrayList[10];
+        int i;
+        for(i = 0; i < arr.length; i++) {
+            arr[i] = new ArrayList<Game>();
+        }
+        ArrayList<Game> gameList = this.model.getDisplayed();
+        for(i = 0; i < gameList.size(); i++){
+            Game currentGame = gameList.get(i);
+           switch (currentGame.getBeltColor()){
+               case GBS -> arr[0].add(currentGame);
+               case WHITE -> arr[1].add(currentGame);
+               case YELLOW -> arr[2].add(currentGame);
+               case ORANGE -> arr[3].add(currentGame);
+               case GREEN -> arr[4].add(currentGame);
+               case BLUE -> arr[5].add(currentGame);
+               case PURPLE -> arr[6].add(currentGame);
+               case BROWN -> arr[7].add(currentGame);
+               case RED -> arr[8].add(currentGame);
+               case BLACK -> arr[9].add(currentGame);
+               default -> {
+                   System.err.println("Belt not found for a game");
+                   System.exit(1);
+               }
+           }
+        }
+        gameList.clear();
+        for(i = 0; i < arr.length; i++){
+            // Descending empties the buckets from the last belt to the first
+            int bucket = i;
+            if(!ascending){
+                bucket = arr.length - 1 - i;
+            }
+            for(Game g : arr[bucket]){
+                gameList.add(g);
+            }
+        }
+        return gameList;
+    }
+
+    private ArrayList<Game> mergeSort(int low, int high, ArrayList<Game> arr){
+        ArrayList<Game> result = new ArrayList<Game>();
+        if(low < high){
+            int mid = (high + low) / 2;
+            ArrayList<Game> left = mergeSort(low, mid, arr);
+            ArrayList<Game> right = mergeSort(mid + 1, high, arr);
+            return merge(left, right);
+        }
+        if(low == high){
+            result.add(arr.get(low));
+        }
+        return result;
+    }
+    private ArrayList<Game> merge(ArrayList<Game> left, ArrayList<Game> right){
+        ArrayList<Game> result = new ArrayList<Game>();
+        int li = 0;
+        int ri = 0;
+        while(li < left.size() && ri < right.size()){
+            Game leftGame = left.get(li);
+            Game rightGame = right.get(ri);
+            LocalDate leftDate = leftGame.getReleaseDate();
+            LocalDate rightDate = rightGame.getReleaseDate();
+            if(leftDate.isAfter(rightDate) || leftDate.isEqual(rightDate)){
+                result.add(leftGame);
+                li++;
+            }
+            else{
+                result.add(rightGame);
+                ri++;
+            }
+        }
+        while(li < left.size() && !(ri < right.size())){
+            Game leftGame = left.get(li);
+            result.add(leftGame);
+            li++;
+        }
+        while(!(li < left.size()) && ri < right.size()){
+            Game rightGame = right.get(ri);
+            result.add(rightGame);
+            ri++;
+        }
+        return result;
+    }
+
 
     private void drawCursor(){
         for(ToggleButton tab : toggleButtonList){

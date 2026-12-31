@@ -1,3 +1,4 @@
+import com.google.gson.annotations.SerializedName;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -7,6 +8,7 @@ public class Game {
     private String author;
     private String imagePath;
     private String url;
+    @SerializedName(value = "releaseDate", alternate = {"LocalDate"})   // key names allowed in games.json
     private LocalDate releaseDate;
     private Belt beltColor;
     private boolean twoPlayer;

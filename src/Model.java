@@ -1,5 +1,9 @@
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonDeserializer;
 import java.io.*;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class Model{
@@ -27,7 +31,10 @@ public class Model{
 
     private ArrayList<Game> buildLibrary() {
         ArrayList<Game> lib = new ArrayList<>();
-        Gson file = new Gson();
+        // Teaches Gson to read dates like "12-26-2026"
+        DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("MM-dd-yyyy");
+        JsonDeserializer<LocalDate> dateReader = (json, type, context) -> LocalDate.parse(json.getAsString(), dateFormat);
+        Gson file = new GsonBuilder().registerTypeAdapter(LocalDate.class, dateReader).create();
         try{
             Reader reader = new FileReader("src/games.json");
             Game games[] = file.fromJson(reader, Game[].class);
